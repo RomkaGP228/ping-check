@@ -10,7 +10,12 @@ int main() {
   std::cin >> ip;
   std::cout << "Enter trigger ping (ms):" << std::endl;
   std::cin >> max_ping;
-  std::string cmd = "ping -c 1 " + ip + " > nul";
+#ifdef _WIN32
+  std::string cmd = "ping -n 1 " + ip + " > nul";
+#else
+  std::string cmd = "ping -c 1 " + ip + " > /dev/null 2>&1";
+#endif
+
   std::cout << "Ping started..." << std::endl;
   while (true) {
     auto start = std::chrono::high_resolution_clock::now();
